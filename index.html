@@ -4,10 +4,31 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Anderson Cafurica | Backend Developer & CTO · Kombinu</title>
-    <meta name="description" content="Backend Developer especializado em Python, Django e APIs REST. CTO & Co-Fundador da Kombinu EdTech. 6.º lugar no CodePoint by Mirantes. Huambo, Angola.">
+    <meta name="description" content="Backend Developer especializado em Python, Django e APIs REST. CTO & Co-Fundador da Kombinu EdTech e criador da Matrika, plataforma SaaS de gestão académica. 6.º lugar no CodePoint by Mirantes. Huambo, Angola.">
+    <meta name="author" content="Anderson Cafurica">
+    <meta name="theme-color" content="#0f172a">
+
+    <!-- Open Graph / redes sociais -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Emicy963">
+    <meta property="og:title" content="Anderson Cafurica | Backend Developer & CTO">
+    <meta property="og:description" content="Python · Django · APIs REST. CTO da Kombinu EdTech, criador da Matrika. Huambo, Angola.">
+    <meta property="og:image" content="assets/img/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <!-- Ícones -->
+    <link rel="icon" href="assets/img/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="assets/img/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/img/apple-touch-icon.png">
+    <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22Anderson%20Cafurica%22%2C%22short_name%22%3A%22Emicy963%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%230f172a%22%2C%22theme_color%22%3A%22%230f172a%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22assets%2Fimg%2Fandroid-chrome-192x192.png%22%2C%22sizes%22%3A%22192x192%22%2C%22type%22%3A%22image%2Fpng%22%7D%2C%7B%22src%22%3A%22assets%2Fimg%2Fandroid-chrome-512x512.png%22%2C%22sizes%22%3A%22512x512%22%2C%22type%22%3A%22image%2Fpng%22%7D%5D%7D">
+
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
     <script>
         tailwind.config = {
@@ -120,12 +141,19 @@
             background: linear-gradient(135deg, #f59e0b, #fbbf24);
             color: #1a1a2e;
         }
+        .avatar-ring {
+            background: linear-gradient(135deg, #4ade80, #22d3ee);
+            padding: 3px;
+        }
         html { scroll-behavior: smooth; }
+        section[id] { scroll-margin-top: 5rem; }
 
         /* Mobile menu */
         #mobile-menu { display: none; }
         #mobile-menu.open { display: flex; }
     </style>
+    <!-- Sem JavaScript, o conteúdo de scroll continua visível -->
+    <noscript><style>.animate-on-scroll { opacity: 1; transform: none; }</style></noscript>
 </head>
 <body class="bg-slate-900 text-white font-sans antialiased">
 
@@ -135,15 +163,13 @@
 <nav class="glass fixed w-full top-0 z-50 border-b border-green-500/20">
     <div class="container mx-auto px-4 py-4 flex justify-between items-center">
         <!-- Logo -->
-        <div class="flex items-center space-x-3">
-            <div class="w-10 h-10 bg-gradient-to-r from-green-400 to-cyan-400 rounded-full flex items-center justify-center flex-shrink-0">
-                <span class="font-mono font-bold text-slate-900 text-sm">AC</span>
-            </div>
+        <a href="#topo" class="flex items-center space-x-3">
+            <img src="assets/img/android-chrome-192x192.png" alt="" width="40" height="40" class="w-10 h-10 rounded-full flex-shrink-0">
             <div>
                 <span class="font-mono font-bold text-lg gradient-text">Emicy963</span>
                 <div class="text-xs text-gray-400">PyNerd Angola · CTO Kombinu</div>
             </div>
-        </div>
+        </a>
         <!-- Desktop nav -->
         <div class="hidden md:flex space-x-6 text-sm">
             <a href="#sobre"       class="hover:text-green-400 transition-colors">Sobre</a>
@@ -158,7 +184,7 @@
                 Contratar
             </a>
             <!-- Hamburger -->
-            <button id="hamburger" class="md:hidden p-2 text-gray-400 hover:text-green-400 transition-colors" aria-label="Menu">
+            <button id="hamburger" class="md:hidden p-2 text-gray-400 hover:text-green-400 transition-colors" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobile-menu">
                 <i class="fas fa-bars text-xl"></i>
             </button>
         </div>
@@ -178,10 +204,10 @@
 <!-- ═══════════════════════════════════════
      HERO
 ═══════════════════════════════════════ -->
-<section class="min-h-screen flex items-center pt-20 relative overflow-hidden">
+<section id="topo" class="min-h-screen flex items-center pt-20 relative overflow-hidden">
     <div class="absolute inset-0 bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900"></div>
-    <div class="absolute top-20 right-10 w-80 h-80 bg-green-500 rounded-full mix-blend-multiply filter blur-3xl opacity-8 animate-float"></div>
-    <div class="absolute bottom-20 left-10 w-80 h-80 bg-cyan-500 rounded-full mix-blend-multiply filter blur-3xl opacity-8 animate-float" style="animation-delay:-1s"></div>
+    <div class="absolute top-20 right-10 w-80 h-80 bg-green-500 rounded-full mix-blend-multiply filter blur-3xl opacity-10 animate-float"></div>
+    <div class="absolute bottom-20 left-10 w-80 h-80 bg-cyan-500 rounded-full mix-blend-multiply filter blur-3xl opacity-10 animate-float" style="animation-delay:-1s"></div>
 
     <div class="container mx-auto px-4 py-16 relative z-10">
         <div class="grid md:grid-cols-2 gap-12 items-center">
@@ -203,8 +229,9 @@
 
                 <p class="text-lg text-gray-300 leading-relaxed">
                     Especializado em <span class="text-green-400 font-semibold">Python · Django · APIs REST</span>. Co-fundador e CTO da
-                    <span class="text-cyan-400 font-semibold">Kombinu EdTech</span>, com projetos reais em produção,
-                    100+ testes automatizados e pipelines CI/CD. Em transição para <span class="text-purple-400 font-semibold">ML Engineering</span>.
+                    <span class="text-cyan-400 font-semibold">Kombinu EdTech</span> e criador da
+                    <span class="text-yellow-300 font-semibold">Matrika</span>, uma plataforma SaaS de gestão académica para centros de formação em Angola.
+                    Projetos em produção, testes automatizados e CI/CD. Em transição para <span class="text-purple-400 font-semibold">ML Engineering</span>.
                 </p>
 
                 <div class="flex flex-col sm:flex-row gap-4">
@@ -223,9 +250,9 @@
                     </div>
                     <div class="flex items-center space-x-2">
                         <div class="w-2 h-2 bg-green-400 rounded-full animate-pulse"></div>
-                        <span class="text-green-400">Disponível para projectos</span>
+                        <span class="text-green-400">Disponível para projetos</span>
                     </div>
-                    <a href="https://github.com/Emicy963" target="_blank" class="flex items-center space-x-2 hover:text-green-400 transition-colors">
+                    <a href="https://github.com/Emicy963" target="_blank" rel="noopener" class="flex items-center space-x-2 hover:text-green-400 transition-colors">
                         <i class="fab fa-github"></i>
                         <span>github.com/Emicy963</span>
                     </a>
@@ -241,16 +268,17 @@
                         <div class="w-3 h-3 bg-green-500 rounded-full"></div>
                     </div>
                     <div class="text-xs text-gray-400 font-mono">anderson_cafurica.py</div>
-                    <div class="text-xs text-gray-500">Python 3.12</div>
+                    <div class="text-xs text-gray-500">Python 3.13</div>
                 </div>
                 <div class="p-6 font-mono text-sm space-y-1.5 leading-relaxed">
-                    <div class="text-gray-500"># CTO · Backend Dev · ML Engineer (transitioning)</div>
+                    <div class="text-gray-500"># CTO · Backend Dev · Founder Matrika · ML (em transição)</div>
                     <div class="mt-2"><span class="text-purple-400">class</span> <span class="text-cyan-400">AndersonCafurica</span><span class="text-yellow-300">:</span></div>
                     <div class="ml-4"><span class="text-purple-400">def</span> <span class="text-cyan-400">__init__</span><span class="text-yellow-300">(self):</span></div>
                     <div class="ml-8"><span class="text-orange-400">self</span><span class="text-gray-400">.</span><span class="text-cyan-300">role</span>     <span class="text-gray-400">=</span> <span class="text-green-300">"Backend Developer &amp; CTO"</span></div>
                     <div class="ml-8"><span class="text-orange-400">self</span><span class="text-gray-400">.</span><span class="text-cyan-300">startup</span>  <span class="text-gray-400">=</span> <span class="text-green-300">"Kombinu EdTech"</span></div>
-                    <div class="ml-8"><span class="text-orange-400">self</span><span class="text-gray-400">.</span><span class="text-cyan-300">stack</span>    <span class="text-gray-400">=</span> <span class="text-yellow-300">[</span><span class="text-green-300">"Python"</span><span class="text-gray-400">,</span> <span class="text-green-300">"Django"</span><span class="text-gray-400">,</span> <span class="text-green-300">"DRF"</span><span class="text-gray-400">,</span> <span class="text-green-300">"FastAPI"</span><span class="text-yellow-300">]</span></div>
-                    <div class="ml-8"><span class="text-orange-400">self</span><span class="text-gray-400">.</span><span class="text-cyan-300">tests</span>    <span class="text-gray-400">=</span> <span class="text-yellow-300">102</span>  <span class="text-gray-500"># automated tests, InfoStore</span></div>
+                    <div class="ml-8"><span class="text-orange-400">self</span><span class="text-gray-400">.</span><span class="text-cyan-300">product</span>  <span class="text-gray-400">=</span> <span class="text-green-300">"Matrika (SaaS académico)"</span></div>
+                    <div class="ml-8"><span class="text-orange-400">self</span><span class="text-gray-400">.</span><span class="text-cyan-300">stack</span>    <span class="text-gray-400">=</span> <span class="text-yellow-300">[</span><span class="text-green-300">"Python"</span><span class="text-gray-400">,</span> <span class="text-green-300">"Django"</span><span class="text-gray-400">,</span> <span class="text-green-300">"DRF"</span><span class="text-gray-400">,</span> <span class="text-green-300">"React"</span><span class="text-yellow-300">]</span></div>
+                    <div class="ml-8"><span class="text-orange-400">self</span><span class="text-gray-400">.</span><span class="text-cyan-300">tests</span>    <span class="text-gray-400">=</span> <span class="text-yellow-300">102</span>  <span class="text-gray-500"># testes automatizados, InfoStore</span></div>
                     <div class="ml-8"><span class="text-orange-400">self</span><span class="text-gray-400">.</span><span class="text-cyan-300">codepoint</span> <span class="text-gray-400">=</span> <span class="text-green-300">"6th / 50+ startups 🏆"</span></div>
                     <div class="ml-8"><span class="text-orange-400">self</span><span class="text-gray-400">.</span><span class="text-cyan-300">location</span> <span class="text-gray-400">=</span> <span class="text-green-300">"Huambo, Angola 🇦🇴"</span></div>
                     <div class="ml-4 mt-2"><span class="text-purple-400">def</span> <span class="text-cyan-400">objetivo</span><span class="text-yellow-300">(self):</span></div>
@@ -267,11 +295,11 @@
         <div class="mt-16 grid grid-cols-2 md:grid-cols-4 gap-4">
             <div class="stat-card glass rounded-xl p-5 text-center">
                 <div class="text-3xl font-bold gradient-text">102+</div>
-                <div class="text-xs text-gray-400 mt-1">Testes Automatizados</div>
+                <div class="text-xs text-gray-400 mt-1">Testes automatizados (InfoStore)</div>
             </div>
             <div class="stat-card glass rounded-xl p-5 text-center">
-                <div class="text-3xl font-bold gradient-text">5</div>
-                <div class="text-xs text-gray-400 mt-1">Projetos em Produção</div>
+                <div class="text-3xl font-bold gradient-text">6+</div>
+                <div class="text-xs text-gray-400 mt-1">Projetos em produção</div>
             </div>
             <div class="stat-card glass rounded-xl p-5 text-center">
                 <div class="text-3xl font-bold gradient-text">6.º</div>
@@ -291,6 +319,9 @@
 <section id="sobre" class="py-24 bg-slate-800 animate-on-scroll">
     <div class="container mx-auto px-4">
         <div class="text-center mb-14">
+            <div class="avatar-ring rounded-full w-36 h-36 mx-auto mb-6 shadow-xl">
+                <img src="assets/img/anderson.jpg" alt="Foto de Anderson Cafurica" width="144" height="144" loading="lazy" class="w-full h-full rounded-full object-cover bg-slate-900">
+            </div>
             <h2 class="text-4xl font-bold mb-3 gradient-text">Sobre Mim</h2>
             <p class="text-gray-400">Backend Developer · CTO · Empreendedor</p>
         </div>
@@ -302,14 +333,19 @@
                     <h3 class="text-xl font-bold mb-4 text-green-400"><i class="fas fa-user mr-2"></i>A Minha História</h3>
                     <p class="text-gray-300 leading-relaxed mb-4">
                         Comecei como Técnico em Energia Elétrica, mas foi o amor pela programação que me trouxe até aqui.
-                        Actualmente no <span class="text-green-400 font-semibold">3.º ano de Ciência da Computação</span> no ISMA e a cursar
+                        Atualmente no <span class="text-green-400 font-semibold">3.º ano de Ciência da Computação</span> no ISMA e a cursar
                         <span class="text-cyan-400 font-semibold">Mecatrónica</span> no CINFOTEC Huambo em parceria com a Wenzhou VTC da China.
                     </p>
-                    <p class="text-gray-300 leading-relaxed">
-                        Co-fundei a <span class="text-green-400 font-semibold">Kombinu EdTech</span>, onde actuo como CTO liderando
+                    <p class="text-gray-300 leading-relaxed mb-4">
+                        Co-fundei a <span class="text-green-400 font-semibold">Kombinu EdTech</span>, onde atuo como CTO liderando
                         uma equipa técnica de 2 devs. Somos finalistas do
                         <span class="text-yellow-400 font-semibold">CodePoint by Mirantes</span> — o maior concurso de startups de Angola —,
                         tendo alcançado o <span class="text-yellow-400 font-bold">6.º lugar entre mais de 50 equipas</span>.
+                    </p>
+                    <p class="text-gray-300 leading-relaxed">
+                        Mais recentemente, criei a <span class="text-yellow-300 font-semibold">Matrika</span>, uma plataforma multi-institucional
+                        para gerir alunos, formadores, turmas e avaliações, pensada para a realidade angolana: português por omissão e
+                        preparada para conectividade instável.
                     </p>
                 </div>
 
@@ -320,7 +356,7 @@
                         <div class="border-l-2 border-green-500 pl-4">
                             <h4 class="font-semibold text-white">Ciência da Computação</h4>
                             <p class="text-green-400 text-sm">ISMA – Instituto Superior Metropolitano de Angola</p>
-                            <p class="text-gray-400 text-sm">2023 – 2026 · 6 semestres concluídos</p>
+                            <p class="text-gray-400 text-sm">2023 – 2026 · Licenciatura em curso · 6 semestres concluídos</p>
                         </div>
                         <div class="border-l-2 border-cyan-500 pl-4">
                             <h4 class="font-semibold text-white">Técnico em Mecatrónica</h4>
@@ -352,7 +388,7 @@
                     </div>
                 </div>
 
-                <!-- Kombinu / PyNerd -->
+                <!-- Iniciativas -->
                 <div class="glass p-6 rounded-xl border border-green-500/20">
                     <h3 class="text-xl font-bold mb-4 text-green-400"><i class="fas fa-rocket mr-2"></i>Iniciativas</h3>
                     <div class="space-y-4">
@@ -361,6 +397,13 @@
                             <div>
                                 <div class="font-semibold text-white">Kombinu EdTech <span class="text-xs text-gray-400 ml-2">Co-Fundador & CTO</span></div>
                                 <div class="text-sm text-gray-400">Startup de 5 pessoas a digitalizar a educação angolana</div>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <i class="fas fa-layer-group text-yellow-400 mt-1"></i>
+                            <div>
+                                <div class="font-semibold text-white">Matrika <span class="text-xs text-gray-400 ml-2">Criador & Developer</span></div>
+                                <div class="text-sm text-gray-400">SaaS de gestão académica para centros de formação técnica</div>
                             </div>
                         </div>
                         <div class="flex items-start space-x-3">
@@ -383,12 +426,12 @@
                 <!-- Quick facts -->
                 <div class="grid grid-cols-2 gap-4">
                     <div class="glass p-4 rounded-lg border border-green-500/20 text-center">
-                        <div class="text-2xl font-bold text-green-400">5+</div>
+                        <div class="text-2xl font-bold text-green-400">6+</div>
                         <div class="text-xs text-gray-400 mt-1">Projetos em produção</div>
                     </div>
                     <div class="glass p-4 rounded-lg border border-green-500/20 text-center">
                         <div class="text-2xl font-bold text-green-400">2</div>
-                        <div class="text-xs text-gray-400 mt-1">Licenciaturas activas</div>
+                        <div class="text-xs text-gray-400 mt-1">Formações em curso</div>
                     </div>
                 </div>
             </div>
@@ -417,7 +460,7 @@
                         </div>
                         <div>
                             <h3 class="text-xl font-bold text-white">CTO & Co-Fundador</h3>
-                            <a href="https://kombinu-frontend.vercel.app" target="_blank" class="text-green-400 font-semibold hover:text-green-300 transition-colors">Kombinu EdTech Startup</a>
+                            <a href="https://kombinu-frontend.vercel.app" target="_blank" rel="noopener" class="text-green-400 font-semibold hover:text-green-300 transition-colors">Kombinu EdTech</a>
                             <div class="text-gray-400 text-sm mt-0.5">Startup EdTech · 5 integrantes · Huambo, Angola</div>
                         </div>
                     </div>
@@ -427,19 +470,54 @@
                     </div>
                 </div>
                 <div class="grid md:grid-cols-2 gap-3 text-sm text-gray-300">
-                    <div class="flex items-start space-x-2"><i class="fas fa-chevron-right text-green-400 mt-1 text-xs flex-shrink-0"></i><span>Lidero equipa técnica de 2 devs (frontend + backend) como CTO, definindo arquitectura e stack tecnológica</span></div>
-                    <div class="flex items-start space-x-2"><i class="fas fa-chevron-right text-green-400 mt-1 text-xs flex-shrink-0"></i><span>Desenvolvi o MVP completo — quizzes interativos, rankings globais, gamificação, 36 testes automatizados</span></div>
-                    <div class="flex items-start space-x-2"><i class="fas fa-chevron-right text-green-400 mt-1 text-xs flex-shrink-0"></i><span>Implementei CI/CD com GitHub Actions, Docker, autenticação JWT e documentação OpenAPI/Swagger</span></div>
-                    <div class="flex items-start space-x-2"><i class="fas fa-chevron-right text-green-400 mt-1 text-xs flex-shrink-0"></i><span>Alcancei 6.º lugar no CodePoint by Mirantes entre 50+ startups competidoras</span></div>
+                    <div class="flex items-start space-x-2"><i class="fas fa-chevron-right text-green-400 mt-1 text-xs flex-shrink-0"></i><span>Lidero uma equipa técnica de 2 devs (frontend + backend), definindo arquitetura, stack e processo de entrega</span></div>
+                    <div class="flex items-start space-x-2"><i class="fas fa-chevron-right text-green-400 mt-1 text-xs flex-shrink-0"></i><span>Evoluí o MVP até à v2.6: quizzes com correção automática, rankings globais, gamificação, conteúdos e trilhas</span></div>
+                    <div class="flex items-start space-x-2"><i class="fas fa-chevron-right text-green-400 mt-1 text-xs flex-shrink-0"></i><span>Implementei autenticação JWT com perfis Creator e Learner, documentação OpenAPI/Swagger e CI/CD com GitHub Actions e Docker</span></div>
+                    <div class="flex items-start space-x-2"><i class="fas fa-chevron-right text-green-400 mt-1 text-xs flex-shrink-0"></i><span>Incluí consentimento do encarregado de educação para o registo de menores de idade</span></div>
                 </div>
                 <div class="flex flex-wrap gap-2 mt-5">
                     <span class="bg-blue-500/20 text-blue-400 px-2.5 py-1 rounded text-xs">Python</span>
                     <span class="bg-green-500/20 text-green-400 px-2.5 py-1 rounded text-xs">Django</span>
                     <span class="bg-cyan-500/20 text-cyan-400 px-2.5 py-1 rounded text-xs">DRF</span>
+                    <span class="bg-sky-500/20 text-sky-400 px-2.5 py-1 rounded text-xs">React · TypeScript</span>
                     <span class="bg-purple-500/20 text-purple-400 px-2.5 py-1 rounded text-xs">Docker</span>
                     <span class="bg-orange-500/20 text-orange-400 px-2.5 py-1 rounded text-xs">GitHub Actions</span>
                     <span class="bg-yellow-500/20 text-yellow-400 px-2.5 py-1 rounded text-xs">Pytest</span>
                     <span class="bg-slate-600/50 text-gray-300 px-2.5 py-1 rounded text-xs">Liderança Técnica</span>
+                </div>
+            </div>
+
+            <!-- Matrika -->
+            <div class="exp-card glass p-7 rounded-xl" style="border-left-color: #fbbf24;">
+                <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-4 mb-5">
+                    <div class="flex items-start space-x-4">
+                        <div class="bg-yellow-500/20 rounded-xl w-14 h-14 flex items-center justify-center flex-shrink-0">
+                            <i class="fas fa-layer-group text-2xl text-yellow-400"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-white">Criador & Developer</h3>
+                            <a href="https://matrika-ten.vercel.app" target="_blank" rel="noopener" class="text-yellow-400 font-semibold hover:text-yellow-300 transition-colors">Matrika</a>
+                            <div class="text-gray-400 text-sm mt-0.5">SaaS de gestão académica · Produto independente · Angola</div>
+                        </div>
+                    </div>
+                    <div class="flex flex-col items-end gap-2 flex-shrink-0">
+                        <span class="text-sm text-gray-400 font-mono">2026 – Presente</span>
+                        <span class="bg-slate-700 text-gray-300 text-xs px-3 py-1 rounded-full">Em desenvolvimento ativo</span>
+                    </div>
+                </div>
+                <div class="grid md:grid-cols-2 gap-3 text-sm text-gray-300">
+                    <div class="flex items-start space-x-2"><i class="fas fa-chevron-right text-yellow-400 mt-1 text-xs flex-shrink-0"></i><span>Arquitetura multi-tenant: cada instituição com dados totalmente isolados</span></div>
+                    <div class="flex items-start space-x-2"><i class="fas fa-chevron-right text-yellow-400 mt-1 text-xs flex-shrink-0"></i><span>Três perfis (administrador, formador, estudante) com permissões distintas</span></div>
+                    <div class="flex items-start space-x-2"><i class="fas fa-chevron-right text-yellow-400 mt-1 text-xs flex-shrink-0"></i><span>Resiliente a conectividade fraca: deteção offline, timeouts e cache com service worker</span></div>
+                    <div class="flex items-start space-x-2"><i class="fas fa-chevron-right text-yellow-400 mt-1 text-xs flex-shrink-0"></i><span>Ronda de segurança (out/2026): bloqueio de login por conta e IP, rotação de tokens JWT e proteção de refresh</span></div>
+                </div>
+                <div class="flex flex-wrap gap-2 mt-5">
+                    <span class="bg-blue-500/20 text-blue-400 px-2.5 py-1 rounded text-xs">Python 3.13</span>
+                    <span class="bg-green-500/20 text-green-400 px-2.5 py-1 rounded text-xs">Django 5.2 LTS</span>
+                    <span class="bg-cyan-500/20 text-cyan-400 px-2.5 py-1 rounded text-xs">DRF</span>
+                    <span class="bg-yellow-500/20 text-yellow-400 px-2.5 py-1 rounded text-xs">JWT</span>
+                    <span class="bg-purple-500/20 text-purple-400 px-2.5 py-1 rounded text-xs">PostgreSQL</span>
+                    <span class="bg-orange-500/20 text-orange-400 px-2.5 py-1 rounded text-xs">Render · Vercel</span>
                 </div>
             </div>
 
@@ -486,7 +564,7 @@
                         </div>
                         <div>
                             <h3 class="text-xl font-bold text-white">Fundador & Developer</h3>
-                            <a href="https://lovepage-omega.vercel.app" target="_blank" class="font-semibold hover:opacity-80 transition-opacity" style="color:#ec4899;">LovePage Angola – Micro-SaaS</a>
+                            <a href="https://lovepage-omega.vercel.app" target="_blank" rel="noopener" class="font-semibold hover:opacity-80 transition-opacity" style="color:#ec4899;">LovePage Angola – Micro-SaaS</a>
                             <div class="text-gray-400 text-sm mt-0.5">Produto independente · Dia dos Namorados 2025</div>
                         </div>
                     </div>
@@ -499,7 +577,7 @@
                     <div class="flex items-start space-x-2"><i class="fas fa-chevron-right mt-1 text-xs flex-shrink-0" style="color:#ec4899;"></i><span>Concebi, desenvolvi e comercializei independentemente um micro-SaaS de presenteio digital</span></div>
                     <div class="flex items-start space-x-2"><i class="fas fa-chevron-right mt-1 text-xs flex-shrink-0" style="color:#ec4899;"></i><span>3 planos pagos (5k / 12k / 25k AOA), 7 templates, pagamento via Multicaixa Express</span></div>
                     <div class="flex items-start space-x-2"><i class="fas fa-chevron-right mt-1 text-xs flex-shrink-0" style="color:#ec4899;"></i><span>Geri o ciclo completo: produto, marketing, atendimento ao cliente e entrega</span></div>
-                    <div class="flex items-start space-x-2"><i class="fas fa-chevron-right mt-1 text-xs flex-shrink-0" style="color:#ec4899;"></i><span>Vendeu 5+ páginas personalizadas com SLAs de entrega definidos por plano</span></div>
+                    <div class="flex items-start space-x-2"><i class="fas fa-chevron-right mt-1 text-xs flex-shrink-0" style="color:#ec4899;"></i><span>Entregas de páginas personalizadas com SLAs definidos por plano</span></div>
                 </div>
             </div>
 
@@ -514,7 +592,7 @@
     <div class="container mx-auto px-4">
         <div class="text-center mb-14">
             <h2 class="text-4xl font-bold mb-3 gradient-text">Habilidades Técnicas</h2>
-            <p class="text-gray-400">Stack sólido — construído com projectos reais em produção</p>
+            <p class="text-gray-400">Stack sólido — construído com projetos reais em produção</p>
         </div>
 
         <div class="max-w-6xl mx-auto">
@@ -535,13 +613,18 @@
                             <div class="bg-slate-700 rounded-full h-1.5"><div class="skill-bar" style="width:80%"></div></div>
                         </div>
                         <div>
-                            <div class="flex justify-between mb-1.5 text-sm"><span>JavaScript</span><span class="text-green-400">1.5 anos</span></div>
+                            <div class="flex justify-between mb-1.5 text-sm"><span>JavaScript / TypeScript</span><span class="text-green-400">1.5 anos</span></div>
                             <div class="bg-slate-700 rounded-full h-1.5"><div class="skill-bar" style="width:70%"></div></div>
                         </div>
                         <div>
                             <div class="flex justify-between mb-1.5 text-sm"><span>Java</span><span class="text-green-400">2 anos</span></div>
                             <div class="bg-slate-700 rounded-full h-1.5"><div class="skill-bar" style="width:65%"></div></div>
                         </div>
+                    </div>
+                    <div class="flex flex-wrap gap-2 mt-6">
+                        <span class="bg-sky-500/20 text-sky-400 px-2 py-0.5 rounded text-xs">React 19</span>
+                        <span class="bg-sky-500/20 text-sky-400 px-2 py-0.5 rounded text-xs">Vite</span>
+                        <span class="bg-sky-500/20 text-sky-400 px-2 py-0.5 rounded text-xs">Tailwind</span>
                     </div>
                 </div>
 
@@ -553,7 +636,7 @@
                     </div>
                     <div class="space-y-2.5 text-sm">
                         <div class="flex items-center justify-between p-2 bg-slate-700/50 rounded-lg">
-                            <div class="flex items-center space-x-2"><i class="fas fa-check-circle text-green-400 text-xs"></i><span>Django & DRF</span></div>
+                            <div class="flex items-center space-x-2"><i class="fas fa-check-circle text-green-400 text-xs"></i><span>Django 5.2 LTS & DRF</span></div>
                             <span class="text-xs text-cyan-400 font-mono">core</span>
                         </div>
                         <div class="flex items-center justify-between p-2 bg-slate-700/50 rounded-lg">
@@ -561,7 +644,7 @@
                             <span class="text-xs text-cyan-400 font-mono">proficiente</span>
                         </div>
                         <div class="flex items-center justify-between p-2 bg-slate-700/50 rounded-lg">
-                            <div class="flex items-center space-x-2"><i class="fas fa-check-circle text-green-400 text-xs"></i><span>JWT Authentication</span></div>
+                            <div class="flex items-center space-x-2"><i class="fas fa-check-circle text-green-400 text-xs"></i><span>JWT & segurança de sessão</span></div>
                             <span class="text-xs text-cyan-400 font-mono">avançado</span>
                         </div>
                         <div class="flex items-center justify-between p-2 bg-slate-700/50 rounded-lg">
@@ -569,12 +652,12 @@
                             <span class="text-xs text-cyan-400 font-mono">avançado</span>
                         </div>
                         <div class="flex items-center justify-between p-2 bg-slate-700/50 rounded-lg">
-                            <div class="flex items-center space-x-2"><i class="fas fa-check-circle text-green-400 text-xs"></i><span>REST API Design</span></div>
+                            <div class="flex items-center space-x-2"><i class="fas fa-check-circle text-green-400 text-xs"></i><span>REST API Design & multi-tenancy</span></div>
                             <span class="text-xs text-cyan-400 font-mono">avançado</span>
                         </div>
                         <div class="flex items-center justify-between p-2 bg-slate-700/50 rounded-lg">
                             <div class="flex items-center space-x-2"><i class="fas fa-check-circle text-green-400 text-xs"></i><span>Pytest / pytest-cov</span></div>
-                            <span class="text-xs text-green-400 font-mono">102+ testes</span>
+                            <span class="text-xs text-green-400 font-mono">testes automatizados</span>
                         </div>
                     </div>
                 </div>
@@ -619,7 +702,7 @@
                 <div class="flex items-center mb-5">
                     <i class="fas fa-brain text-2xl text-green-400 mr-3"></i>
                     <div>
-                        <h3 class="text-xl font-bold">Machine Learning & Data <span class="text-sm font-normal text-gray-400 ml-2">(em desenvolvimento activo)</span></h3>
+                        <h3 class="text-xl font-bold">Machine Learning & Data <span class="text-sm font-normal text-gray-400 ml-2">(em desenvolvimento ativo)</span></h3>
                     </div>
                 </div>
                 <div class="flex flex-wrap gap-3">
@@ -643,10 +726,55 @@
     <div class="container mx-auto px-4">
         <div class="text-center mb-14">
             <h2 class="text-4xl font-bold mb-3 gradient-text">Projetos em Destaque</h2>
-            <p class="text-gray-400">Todos em produção · Código real · Impacto real</p>
+            <p class="text-gray-400">Projetos em produção · Código real · Impacto real</p>
         </div>
 
         <div class="max-w-6xl mx-auto space-y-8">
+
+            <!-- Matrika (novo, destaque) -->
+            <div class="project-card glass p-8 rounded-xl" style="border-color: rgba(251,191,36,.3);">
+                <div class="grid md:grid-cols-5 gap-8 items-center">
+                    <div class="md:col-span-3">
+                        <div class="flex flex-wrap items-center gap-3 mb-4">
+                            <i class="fas fa-layer-group text-2xl text-yellow-300"></i>
+                            <h3 class="text-2xl font-bold">Matrika</h3>
+                            <span class="bg-yellow-500/20 text-yellow-300 px-3 py-1 rounded-full text-xs font-semibold">SaaS · Gestão Académica</span>
+                            <span class="bg-blue-500/20 text-blue-400 px-3 py-1 rounded-full text-xs">Em Produção</span>
+                        </div>
+                        <p class="text-gray-300 mb-5 leading-relaxed">
+                            Plataforma multi-institucional para centros de formação técnica em Angola: gestão de alunos, formadores, cursos, turmas, inscrições e avaliações. Cada instituição opera com isolamento total de dados, e três perfis (administrador, formador e estudante) têm interfaces e permissões próprias. Português por omissão, com suporte a conectividade limitada.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-5">
+                            <span class="bg-blue-500/20 text-blue-400 px-2.5 py-1 rounded text-xs">Python 3.13</span>
+                            <span class="bg-green-500/20 text-green-400 px-2.5 py-1 rounded text-xs">Django 5.2 LTS</span>
+                            <span class="bg-cyan-500/20 text-cyan-400 px-2.5 py-1 rounded text-xs">DRF</span>
+                            <span class="bg-yellow-500/20 text-yellow-400 px-2.5 py-1 rounded text-xs">JWT</span>
+                            <span class="bg-purple-500/20 text-purple-400 px-2.5 py-1 rounded text-xs">PostgreSQL (Neon)</span>
+                            <span class="bg-orange-500/20 text-orange-400 px-2.5 py-1 rounded text-xs">Render · Vercel</span>
+                            <span class="bg-slate-600/50 text-gray-300 px-2.5 py-1 rounded text-xs">Pytest</span>
+                        </div>
+                        <div class="flex flex-wrap gap-4">
+                            <a href="https://github.com/Emicy963/matrika" target="_blank" rel="noopener" class="flex items-center text-sm text-gray-400 hover:text-yellow-300 transition-colors">
+                                <i class="fab fa-github mr-2"></i>Repositório
+                            </a>
+                            <a href="https://matrika-ten.vercel.app" target="_blank" rel="noopener" class="flex items-center text-sm text-yellow-300 hover:text-yellow-200 transition-colors font-semibold">
+                                <i class="fas fa-external-link-alt mr-2"></i>Live Demo
+                            </a>
+                        </div>
+                    </div>
+                    <div class="md:col-span-2 code-terminal rounded-lg p-5 font-mono text-xs space-y-1.5" style="border-color: rgba(251,191,36,.3);">
+                        <div class="text-gray-500"># Matrika</div>
+                        <div class="text-yellow-300">✓ <span class="text-white">Multi-tenant por instituição</span></div>
+                        <div class="text-yellow-300">✓ <span class="text-white">Perfis admin · formador · estudante</span></div>
+                        <div class="text-yellow-300">✓ <span class="text-white">Notas e relatórios por turma</span></div>
+                        <div class="text-yellow-300">✓ <span class="text-white">JWT + bloqueio de login (axes)</span></div>
+                        <div class="text-yellow-300">✓ <span class="text-white">Auditoria de segurança · out/2026</span></div>
+                        <div class="text-yellow-300">✓ <span class="text-white">Pensada para Angola (PT · offline)</span></div>
+                        <div class="mt-2 text-cyan-400">$ <span class="text-gray-300">curl matrika-ten.vercel.app</span></div>
+                        <div class="text-green-300">→ 200 OK 🚀</div>
+                    </div>
+                </div>
+            </div>
 
             <!-- PyNerd Academy -->
             <div class="project-card glass p-8 rounded-xl">
@@ -671,13 +799,13 @@
                             <span class="bg-slate-600/50 text-gray-300 px-2.5 py-1 rounded text-xs">Pytest</span>
                         </div>
                         <div class="flex flex-wrap gap-4">
-                            <a href="https://github.com/Emicy963/PyNerd-Academy-Backend" target="_blank" class="flex items-center text-sm text-gray-400 hover:text-green-400 transition-colors">
+                            <a href="https://github.com/Emicy963/PyNerd-Academy-Backend" target="_blank" rel="noopener" class="flex items-center text-sm text-gray-400 hover:text-green-400 transition-colors">
                                 <i class="fab fa-github mr-2"></i>Backend
                             </a>
-                            <a href="https://github.com/Emicy963/PyNerd" target="_blank" class="flex items-center text-sm text-gray-400 hover:text-green-400 transition-colors">
+                            <a href="https://github.com/Emicy963/PyNerd" target="_blank" rel="noopener" class="flex items-center text-sm text-gray-400 hover:text-green-400 transition-colors">
                                 <i class="fab fa-github mr-2"></i>Frontend
                             </a>
-                            <a href="https://py-nerd.vercel.app/" target="_blank" class="flex items-center text-sm text-green-400 hover:text-green-300 transition-colors font-semibold">
+                            <a href="https://py-nerd.vercel.app/" target="_blank" rel="noopener" class="flex items-center text-sm text-green-400 hover:text-green-300 transition-colors font-semibold">
                                 <i class="fas fa-external-link-alt mr-2"></i>Live Demo
                             </a>
                         </div>
@@ -688,7 +816,7 @@
                         <div class="text-green-400">✓ <span class="text-white">Docker & Docker Compose</span></div>
                         <div class="text-green-400">✓ <span class="text-white">JWT role-based auth</span></div>
                         <div class="text-green-400">✓ <span class="text-white">OpenAPI/Swagger docs</span></div>
-                        <div class="text-green-400">✓ <span class="text-white">11 versioned releases</span></div>
+                        <div class="text-green-400">✓ <span class="text-white">11 versões publicadas</span></div>
                         <div class="text-green-400">✓ <span class="text-white">Equipa multidisciplinar</span></div>
                         <div class="mt-2 text-cyan-400">$ <span class="text-gray-300">curl py-nerd.vercel.app</span></div>
                         <div class="text-green-300">→ 200 OK 🚀</div>
@@ -700,7 +828,7 @@
             <div class="project-card glass p-8 rounded-xl">
                 <div class="grid md:grid-cols-5 gap-8 items-center">
                     <div class="md:col-span-2 md:order-2 code-terminal rounded-lg p-5 font-mono text-xs space-y-1.5">
-                        <div class="text-gray-500"># InfoStore API Tests</div>
+                        <div class="text-gray-500"># InfoStore · testes</div>
                         <div class="text-cyan-400">pytest apps/ <span class="text-gray-400">--cov</span></div>
                         <div class="text-gray-400">───────────────────</div>
                         <div class="text-white">accounts  <span class="text-green-400">21 passed</span></div>
@@ -711,34 +839,31 @@
                         <div class="text-white">wishlist  <span class="text-green-400">15 passed</span></div>
                         <div class="text-gray-400">───────────────────</div>
                         <div class="text-green-400 font-bold">TOTAL: 102 passed ✓</div>
+                        <div class="mt-2 text-cyan-300">CI · pytest + vitest + build</div>
                     </div>
                     <div class="md:col-span-3 md:order-1">
                         <div class="flex flex-wrap items-center gap-3 mb-4">
                             <i class="fas fa-store text-2xl text-cyan-400"></i>
-                            <h3 class="text-2xl font-bold">InfoStore E-commerce</h3>
-                            <span class="bg-cyan-500/20 text-cyan-400 px-3 py-1 rounded-full text-xs font-semibold">API REST · 102 Testes</span>
+                            <h3 class="text-2xl font-bold">InfoStore</h3>
+                            <span class="bg-cyan-500/20 text-cyan-400 px-3 py-1 rounded-full text-xs font-semibold">E-commerce · Angola</span>
+                            <span class="bg-blue-500/20 text-blue-400 px-3 py-1 rounded-full text-xs">Em Produção</span>
                         </div>
                         <p class="text-gray-300 mb-5 leading-relaxed">
-                            API REST completa para e-commerce com sistema de carrinho anónimo/autenticado, wishlist, avaliações com rating automático via Django Signals, e múltiplos métodos de pagamento angolanos (Multicaixa Express, Transferência, Entrega). Suite de 102 testes automatizados com cobertura total.
+                            Loja online de computadores e eletrónicos para o mercado angolano, com carrinho anónimo e autenticado, wishlist, avaliações com rating automático via Django Signals e pagamento por Multicaixa Express, transferência ou na entrega. Backend em Django REST e frontend em React 19 + Vite, num monorepo com CI que corre testes, lint e build em cada PR.
                         </p>
                         <div class="flex flex-wrap gap-2 mb-5">
-                            <span class="bg-blue-500/20 text-blue-400 px-2.5 py-1 rounded text-xs">Django</span>
+                            <span class="bg-blue-500/20 text-blue-400 px-2.5 py-1 rounded text-xs">Django 5.2</span>
                             <span class="bg-cyan-500/20 text-cyan-400 px-2.5 py-1 rounded text-xs">DRF</span>
                             <span class="bg-green-500/20 text-green-400 px-2.5 py-1 rounded text-xs">JWT</span>
+                            <span class="bg-sky-500/20 text-sky-400 px-2.5 py-1 rounded text-xs">React 19 · Vite</span>
                             <span class="bg-red-500/20 text-red-400 px-2.5 py-1 rounded text-xs">django-axes</span>
-                            <span class="bg-yellow-500/20 text-yellow-400 px-2.5 py-1 rounded text-xs">PostgreSQL</span>
-                            <span class="bg-purple-500/20 text-purple-400 px-2.5 py-1 rounded text-xs">Pytest</span>
-                            <span class="bg-orange-500/20 text-orange-400 px-2.5 py-1 rounded text-xs">Render</span>
+                            <span class="bg-yellow-500/20 text-yellow-400 px-2.5 py-1 rounded text-xs">PostgreSQL (Neon)</span>
+                            <span class="bg-purple-500/20 text-purple-400 px-2.5 py-1 rounded text-xs">Cloudinary</span>
+                            <span class="bg-orange-500/20 text-orange-400 px-2.5 py-1 rounded text-xs">Render · Vercel</span>
                         </div>
                         <div class="flex flex-wrap gap-4">
-                            <a href="https://github.com/Emicy963/InfoStore-API" target="_blank" class="flex items-center text-sm text-gray-400 hover:text-cyan-400 transition-colors">
-                                <i class="fab fa-github mr-2"></i>Backend
-                            </a>
-                            <a href="https://github.com/Emicy963/Infostore" target="_blank" class="flex items-center text-sm text-gray-400 hover:text-cyan-400 transition-colors">
-                                <i class="fab fa-github mr-2"></i>Frontend
-                            </a>
-                            <a href="https://infostore-tau.vercel.app/" target="_blank" class="flex items-center text-sm text-cyan-400 hover:text-cyan-300 transition-colors font-semibold">
-                                <i class="fas fa-external-link-alt mr-2"></i>Live Demo
+                            <a href="https://github.com/Emicy963/Infostore" target="_blank" rel="noopener" class="flex items-center text-sm text-gray-400 hover:text-cyan-400 transition-colors">
+                                <i class="fab fa-github mr-2"></i>Repositório (backend + frontend)
                             </a>
                         </div>
                     </div>
@@ -755,54 +880,95 @@
                             <span class="badge-gold px-3 py-1 rounded-full text-xs font-bold">🏆 6.º CodePoint · 50+ startups</span>
                         </div>
                         <p class="text-gray-300 mb-5 leading-relaxed">
-                            MVP da Kombinu EdTech Startup. Plataforma educacional com quizzes interativos, correção automática, rankings globais e gamificação. Dois roles de utilizador (Creator e Learner) com permissões distintas. 36 testes automatizados, CHANGELOG versionado (v2.0) e deploy em produção.
+                            Plataforma educacional gamificada da Kombinu EdTech: conteúdos (texto, vídeo e quiz), quizzes com correção automática, rankings globais e dois perfis (Creator e Learner) com permissões distintas. Frontend em React + TypeScript com dashboards e modo escuro. Versão 2.6 em produção, com documentação Swagger e ReDoc e CHANGELOG versionado.
                         </p>
                         <div class="flex flex-wrap gap-2 mb-5">
-                            <span class="bg-blue-500/20 text-blue-400 px-2.5 py-1 rounded text-xs">Python</span>
-                            <span class="bg-green-500/20 text-green-400 px-2.5 py-1 rounded text-xs">Django</span>
+                            <span class="bg-blue-500/20 text-blue-400 px-2.5 py-1 rounded text-xs">Python 3.13</span>
+                            <span class="bg-green-500/20 text-green-400 px-2.5 py-1 rounded text-xs">Django 5.2 LTS</span>
                             <span class="bg-cyan-500/20 text-cyan-400 px-2.5 py-1 rounded text-xs">DRF</span>
+                            <span class="bg-sky-500/20 text-sky-400 px-2.5 py-1 rounded text-xs">React · TypeScript</span>
                             <span class="bg-yellow-500/20 text-yellow-400 px-2.5 py-1 rounded text-xs">JWT</span>
                             <span class="bg-purple-500/20 text-purple-400 px-2.5 py-1 rounded text-xs">Swagger/ReDoc</span>
-                            <span class="bg-orange-500/20 text-orange-400 px-2.5 py-1 rounded text-xs">Pytest · 36 testes</span>
                         </div>
                         <div class="flex flex-wrap gap-4">
-                            <a href="https://github.com/Emicy963/Kombinu" target="_blank" class="flex items-center text-sm text-gray-400 hover:text-yellow-400 transition-colors">
+                            <a href="https://github.com/Emicy963/Kombinu" target="_blank" rel="noopener" class="flex items-center text-sm text-gray-400 hover:text-yellow-400 transition-colors">
                                 <i class="fab fa-github mr-2"></i>Backend
                             </a>
-                            <a href="https://github.com/Emicy963/Kombinu-Frontend" target="_blank" class="flex items-center text-sm text-gray-400 hover:text-yellow-400 transition-colors">
+                            <a href="https://github.com/Emicy963/Kombinu-Frontend" target="_blank" rel="noopener" class="flex items-center text-sm text-gray-400 hover:text-yellow-400 transition-colors">
                                 <i class="fab fa-github mr-2"></i>Frontend
                             </a>
-                            <a href="https://kombinu-frontend.vercel.app/" target="_blank" class="flex items-center text-sm text-yellow-400 hover:text-yellow-300 transition-colors font-semibold">
+                            <a href="https://kombinu.com" target="_blank" rel="noopener" class="flex items-center text-sm text-yellow-400 hover:text-yellow-300 transition-colors font-semibold">
                                 <i class="fas fa-external-link-alt mr-2"></i>Live Demo
                             </a>
                         </div>
                     </div>
                     <div class="md:col-span-2 code-terminal rounded-lg p-5 font-mono text-xs space-y-1.5" style="border-color: rgba(251,191,36,.3);">
-                        <div class="text-gray-500"># Kombinu EdTech MVP</div>
-                        <div class="text-yellow-400">✓ <span class="text-white">Quizzes + auto-grading</span></div>
-                        <div class="text-yellow-400">✓ <span class="text-white">Global leaderboards</span></div>
+                        <div class="text-gray-500"># Kombinu EdTech · v2.6</div>
+                        <div class="text-yellow-400">✓ <span class="text-white">Quizzes + correção automática</span></div>
+                        <div class="text-yellow-400">✓ <span class="text-white">Rankings globais</span></div>
                         <div class="text-yellow-400">✓ <span class="text-white">Gamificação</span></div>
-                        <div class="text-yellow-400">✓ <span class="text-white">Creator / Learner roles</span></div>
+                        <div class="text-yellow-400">✓ <span class="text-white">Creator / Learner</span></div>
+                        <div class="text-yellow-400">✓ <span class="text-white">Consentimento para menores</span></div>
                         <div class="text-yellow-400">✓ <span class="text-white">Swagger + ReDoc</span></div>
-                        <div class="text-yellow-400">✓ <span class="text-white">36 automated tests</span></div>
-                        <div class="text-yellow-400">✓ <span class="text-white">141 commits · v2.0</span></div>
                         <div class="mt-2 text-yellow-300">🏆 <span class="text-white">6.º CodePoint Angola</span></div>
                     </div>
                 </div>
             </div>
 
-            <!-- E-commerce + LovePage row -->
-            <div class="grid md:grid-cols-2 gap-8">
+            <!-- Besherman LMS (novo) -->
+            <div class="project-card glass p-8 rounded-xl">
+                <div class="grid md:grid-cols-5 gap-8 items-center">
+                    <div class="md:col-span-2 md:order-2 code-terminal rounded-lg p-5 font-mono text-xs space-y-1.5">
+                        <div class="text-gray-500"># Besherman LMS</div>
+                        <div class="text-indigo-300">✓ <span class="text-white">Cursos digitais</span></div>
+                        <div class="text-indigo-300">✓ <span class="text-white">Área do aluno e do professor</span></div>
+                        <div class="text-indigo-300">✓ <span class="text-white">Matrículas e subscrições</span></div>
+                        <div class="text-indigo-300">✓ <span class="text-white">Progresso de aprendizagem</span></div>
+                        <div class="text-indigo-300">✓ <span class="text-white">Fase 1 e 2 entregues</span></div>
+                        <div class="mt-2 text-cyan-400">$ <span class="text-gray-300">curl besherman.vercel.app</span></div>
+                        <div class="text-green-300">→ 200 OK 🚀</div>
+                    </div>
+                    <div class="md:col-span-3 md:order-1">
+                        <div class="flex flex-wrap items-center gap-3 mb-4">
+                            <i class="fas fa-language text-2xl text-indigo-400"></i>
+                            <h3 class="text-2xl font-bold">Besherman LMS</h3>
+                            <span class="bg-indigo-500/20 text-indigo-300 px-3 py-1 rounded-full text-xs font-semibold">LMS · Ensino Online</span>
+                            <span class="bg-blue-500/20 text-blue-400 px-3 py-1 rounded-full text-xs">Em Produção</span>
+                        </div>
+                        <p class="text-gray-300 mb-5 leading-relaxed">
+                            Plataforma de ensino online para a Besherman Language School: disponibiliza cursos digitais, gere alunos e matrículas e acompanha o progresso de aprendizagem. Monorepo com API em Django REST e frontend em React + Vite + Tailwind, com autenticação, salas de aula virtuais e biblioteca de recursos.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-5">
+                            <span class="bg-blue-500/20 text-blue-400 px-2.5 py-1 rounded text-xs">Django</span>
+                            <span class="bg-cyan-500/20 text-cyan-400 px-2.5 py-1 rounded text-xs">DRF</span>
+                            <span class="bg-sky-500/20 text-sky-400 px-2.5 py-1 rounded text-xs">React · Vite</span>
+                            <span class="bg-teal-500/20 text-teal-400 px-2.5 py-1 rounded text-xs">Tailwind CSS</span>
+                            <span class="bg-yellow-500/20 text-yellow-400 px-2.5 py-1 rounded text-xs">JWT</span>
+                        </div>
+                        <div class="flex flex-wrap gap-4">
+                            <a href="https://github.com/Emicy963/besherman" target="_blank" rel="noopener" class="flex items-center text-sm text-gray-400 hover:text-indigo-300 transition-colors">
+                                <i class="fab fa-github mr-2"></i>Repositório
+                            </a>
+                            <a href="https://besherman.vercel.app" target="_blank" rel="noopener" class="flex items-center text-sm text-indigo-300 hover:text-indigo-200 transition-colors font-semibold">
+                                <i class="fas fa-external-link-alt mr-2"></i>Live Demo
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- E-commerce + LovePage + CodeBurguer row -->
+            <div class="grid md:grid-cols-3 gap-8">
 
                 <!-- Ecommerce -->
                 <div class="project-card glass p-6 rounded-xl h-full flex flex-col">
                     <div class="flex items-center gap-3 mb-3">
                         <i class="fas fa-shopping-cart text-xl text-green-400"></i>
                         <h3 class="text-xl font-bold">E-commerce Multi-Vendor</h3>
-                        <span class="bg-green-500/20 text-green-400 px-2 py-0.5 rounded text-xs">Marketplace</span>
                     </div>
+                    <span class="self-start bg-green-500/20 text-green-400 px-2 py-0.5 rounded text-xs mb-3">Marketplace</span>
                     <p class="text-gray-300 text-sm mb-4 leading-relaxed flex-grow">
-                        Marketplace multi-vendedor para o mercado angolano com pagamento em Kwanza (AOA) via Multicaixa, gestão de stock automático, aprovação de vendedores e funcionalidades completas para compradores e sellers. 209 commits, documentação técnica detalhada.
+                        Marketplace multi-vendedor para o mercado angolano, com pagamento em Kwanza (AOA) via Multicaixa, gestão de stock automática, aprovação de vendedores e funcionalidades para compradores e sellers.
                     </p>
                     <div class="flex flex-wrap gap-1.5 mb-4">
                         <span class="bg-blue-500/20 text-blue-400 px-2 py-0.5 rounded text-xs">Django</span>
@@ -812,10 +978,10 @@
                         <span class="bg-cyan-500/20 text-cyan-400 px-2 py-0.5 rounded text-xs">Swagger</span>
                     </div>
                     <div class="flex gap-4 text-sm">
-                        <a href="https://github.com/Emicy963/ecommerce-backend" target="_blank" class="flex items-center text-gray-400 hover:text-green-400 transition-colors">
+                        <a href="https://github.com/Emicy963/ecommerce-backend" target="_blank" rel="noopener" class="flex items-center text-gray-400 hover:text-green-400 transition-colors">
                             <i class="fab fa-github mr-1.5"></i>Backend
                         </a>
-                        <a href="https://github.com/Emicy963/ecommerce-frontend" target="_blank" class="flex items-center text-gray-400 hover:text-green-400 transition-colors">
+                        <a href="https://github.com/Emicy963/ecommerce-frontend" target="_blank" rel="noopener" class="flex items-center text-gray-400 hover:text-green-400 transition-colors">
                             <i class="fab fa-github mr-1.5"></i>Frontend
                         </a>
                     </div>
@@ -826,10 +992,10 @@
                     <div class="flex items-center gap-3 mb-3">
                         <i class="fas fa-heart text-xl" style="color:#ec4899;"></i>
                         <h3 class="text-xl font-bold">LovePage Angola</h3>
-                        <span class="text-xs px-2 py-0.5 rounded font-semibold" style="background:rgba(236,72,153,.2);color:#ec4899;">Micro-SaaS · 5+ clientes</span>
                     </div>
+                    <span class="self-start text-xs px-2 py-0.5 rounded font-semibold mb-3" style="background:rgba(236,72,153,.2);color:#ec4899;">Micro-SaaS · 5+ clientes</span>
                     <p class="text-gray-300 text-sm mb-4 leading-relaxed flex-grow">
-                        Micro-SaaS de presenteio digital desenvolvido e comercializado independentemente para o Dia dos Namorados. 3 planos pagos (5k–25k AOA), 7 templates personalizáveis, quiz interativo, integração Spotify, QR Code físico. Pagamento via Multicaixa Express. 5+ páginas vendidas.
+                        Micro-SaaS de presenteio digital desenvolvido e comercializado de forma independente para o Dia dos Namorados. 3 planos pagos (5k–25k AOA), 7 templates personalizáveis, quiz interativo, integração Spotify e QR Code. Pagamento via Multicaixa Express.
                     </p>
                     <div class="flex flex-wrap gap-1.5 mb-4">
                         <span class="bg-yellow-500/20 text-yellow-400 px-2 py-0.5 rounded text-xs">JavaScript</span>
@@ -838,11 +1004,33 @@
                         <span class="bg-slate-600/50 text-gray-300 px-2 py-0.5 rounded text-xs">Multicaixa</span>
                     </div>
                     <div class="flex gap-4 text-sm">
-                        <a href="https://github.com/Emicy963/lovepage" target="_blank" class="flex items-center text-gray-400 hover:text-pink-400 transition-colors">
+                        <a href="https://github.com/Emicy963/lovepage" target="_blank" rel="noopener" class="flex items-center text-gray-400 hover:text-pink-400 transition-colors">
                             <i class="fab fa-github mr-1.5"></i>GitHub
                         </a>
-                        <a href="https://lovepage-omega.vercel.app/" target="_blank" class="flex items-center font-semibold hover:opacity-80 transition-opacity" style="color:#ec4899;">
+                        <a href="https://lovepage-omega.vercel.app/" target="_blank" rel="noopener" class="flex items-center font-semibold hover:opacity-80 transition-opacity" style="color:#ec4899;">
                             <i class="fas fa-external-link-alt mr-1.5"></i>Live Demo
+                        </a>
+                    </div>
+                </div>
+
+                <!-- CodeBurguer (novo) -->
+                <div class="project-card glass p-6 rounded-xl h-full flex flex-col" style="border-color: rgba(249,115,22,.25);">
+                    <div class="flex items-center gap-3 mb-3">
+                        <i class="fas fa-hamburger text-xl text-orange-400"></i>
+                        <h3 class="text-xl font-bold">CodeBurguer</h3>
+                    </div>
+                    <span class="self-start bg-orange-500/20 text-orange-400 px-2 py-0.5 rounded text-xs mb-3">Delivery · Huambo</span>
+                    <p class="text-gray-300 text-sm mb-4 leading-relaxed flex-grow">
+                        Plataforma de delivery de hambúrgueres artesanais em Huambo. O cliente monta o pedido online, com preço calculado em tempo real e taxa de entrega por bairro, e envia-o diretamente pelo WhatsApp. Cada pedido fica registado numa folha do Google Sheets.
+                    </p>
+                    <div class="flex flex-wrap gap-1.5 mb-4">
+                        <span class="bg-orange-500/20 text-orange-400 px-2 py-0.5 rounded text-xs">HTML/CSS</span>
+                        <span class="bg-yellow-500/20 text-yellow-400 px-2 py-0.5 rounded text-xs">JavaScript</span>
+                        <span class="bg-green-500/20 text-green-400 px-2 py-0.5 rounded text-xs">Google Sheets</span>
+                    </div>
+                    <div class="flex gap-4 text-sm">
+                        <a href="https://github.com/Emicy963/CodeBurguer" target="_blank" rel="noopener" class="flex items-center text-gray-400 hover:text-orange-400 transition-colors">
+                            <i class="fab fa-github mr-1.5"></i>GitHub
                         </a>
                     </div>
                 </div>
@@ -881,11 +1069,11 @@
                         <i class="fas fa-laptop-code text-2xl text-cyan-400"></i>
                     </div>
                     <h3 class="text-xl font-bold mb-3 text-cyan-400">PyNerd Development</h3>
-                    <p class="text-gray-300 text-sm mb-5 leading-relaxed">Desenvolvimento de APIs REST, plataformas web e soluções digitais completas para empresas.</p>
+                    <p class="text-gray-300 text-sm mb-5 leading-relaxed">Desenvolvimento de APIs REST, plataformas web, sistemas de gestão e soluções digitais completas para empresas.</p>
                     <div class="space-y-2 text-sm text-gray-400">
                         <div class="flex items-center justify-center space-x-2"><i class="fas fa-check text-cyan-400"></i><span>APIs REST com Django / FastAPI</span></div>
-                        <div class="flex items-center justify-center space-x-2"><i class="fas fa-check text-cyan-400"></i><span>E-commerce e marketplaces</span></div>
-                        <div class="flex items-center justify-center space-x-2"><i class="fas fa-check text-cyan-400"></i><span>Plataformas web fullstack</span></div>
+                        <div class="flex items-center justify-center space-x-2"><i class="fas fa-check text-cyan-400"></i><span>Sistemas de gestão (SaaS multi-instituição)</span></div>
+                        <div class="flex items-center justify-center space-x-2"><i class="fas fa-check text-cyan-400"></i><span>E-commerce, marketplaces e LMS</span></div>
                     </div>
                 </div>
             </div>
@@ -899,7 +1087,7 @@
                         <li>• APIs REST com Django/FastAPI</li>
                         <li>• Autenticação e autorização</li>
                         <li>• Integração com bases de dados</li>
-                        <li>• Deploy em Render/AWS</li>
+                        <li>• Deploy em Render e Vercel</li>
                     </ul>
                 </div>
                 <div class="glass p-6 rounded-xl border border-purple-500/20">
@@ -916,7 +1104,7 @@
                 <div class="glass p-6 rounded-xl border border-orange-500/20">
                     <i class="fas fa-graduation-cap text-3xl text-orange-400 mb-4"></i>
                     <h3 class="text-lg font-bold mb-2">Consultoria & Ensino</h3>
-                    <p class="text-gray-300 text-sm mb-4">Aulas, mentoria e consultoria técnica para projectos de programação.</p>
+                    <p class="text-gray-300 text-sm mb-4">Aulas, mentoria e consultoria técnica para projetos de programação.</p>
                     <ul class="space-y-1.5 text-sm text-gray-400">
                         <li>• Aulas particulares</li>
                         <li>• Consultoria técnica</li>
@@ -927,7 +1115,7 @@
             </div>
 
             <div class="mt-10 glass p-8 rounded-xl border border-green-500/20 text-center">
-                <h3 class="text-2xl font-bold mb-3">Pronto para dar vida ao teu projecto?</h3>
+                <h3 class="text-2xl font-bold mb-3">Pronto para dar vida ao teu projeto?</h3>
                 <p class="text-gray-300 mb-6 text-sm">Respondo em menos de 24h · Orçamento personalizado e sem compromisso</p>
                 <a href="#contato" class="px-8 py-3.5 bg-gradient-to-r from-green-500 to-cyan-500 rounded-lg font-bold transition-all transform hover:-translate-y-1 inline-block text-sm">
                     Solicitar Orçamento <i class="fas fa-arrow-right ml-2"></i>
@@ -959,7 +1147,7 @@
                         </div>
                         <div class="flex items-center space-x-4">
                             <div class="bg-green-500/20 p-3 rounded-full flex-shrink-0"><i class="fab fa-whatsapp text-green-400"></i></div>
-                            <div><div class="text-sm text-gray-400">WhatsApp</div><a href="https://wa.me/244928301450" target="_blank" class="text-white hover:text-green-400 transition-colors">+244 928 301 450</a></div>
+                            <div><div class="text-sm text-gray-400">WhatsApp</div><a href="https://wa.me/244928301450" target="_blank" rel="noopener" class="text-white hover:text-green-400 transition-colors">+244 928 301 450</a></div>
                         </div>
                         <div class="flex items-center space-x-4">
                             <div class="bg-green-500/20 p-3 rounded-full flex-shrink-0"><i class="fas fa-map-marker-alt text-green-400"></i></div>
@@ -971,13 +1159,13 @@
                 <div class="glass p-6 rounded-xl border border-green-500/20">
                     <h3 class="text-lg font-bold mb-4 text-green-400">Redes & Perfis</h3>
                     <div class="flex flex-wrap gap-3">
-                        <a href="https://github.com/Emicy963" target="_blank" class="flex items-center space-x-2 bg-slate-700 hover:bg-slate-600 px-4 py-2 rounded-lg transition-colors text-sm">
+                        <a href="https://github.com/Emicy963" target="_blank" rel="noopener" class="flex items-center space-x-2 bg-slate-700 hover:bg-slate-600 px-4 py-2 rounded-lg transition-colors text-sm">
                             <i class="fab fa-github text-lg"></i><span>GitHub</span>
                         </a>
-                        <a href="https://linkedin.com/in/anderson-cafurica-" target="_blank" class="flex items-center space-x-2 bg-slate-700 hover:bg-blue-700 px-4 py-2 rounded-lg transition-colors text-sm">
+                        <a href="https://linkedin.com/in/anderson-cafurica-" target="_blank" rel="noopener" class="flex items-center space-x-2 bg-slate-700 hover:bg-blue-700 px-4 py-2 rounded-lg transition-colors text-sm">
                             <i class="fab fa-linkedin text-lg text-blue-400"></i><span>LinkedIn</span>
                         </a>
-                        <a href="https://wa.me/244928301450" target="_blank" class="flex items-center space-x-2 bg-slate-700 hover:bg-green-800 px-4 py-2 rounded-lg transition-colors text-sm">
+                        <a href="https://wa.me/244928301450" target="_blank" rel="noopener" class="flex items-center space-x-2 bg-slate-700 hover:bg-green-800 px-4 py-2 rounded-lg transition-colors text-sm">
                             <i class="fab fa-whatsapp text-lg text-green-400"></i><span>WhatsApp</span>
                         </a>
                     </div>
@@ -986,8 +1174,8 @@
                 <div class="glass p-5 rounded-xl border border-green-500/20 flex items-center space-x-4">
                     <div class="w-3 h-3 bg-green-400 rounded-full animate-pulse flex-shrink-0"></div>
                     <div>
-                        <div class="text-green-400 font-semibold text-sm">Disponível para novos projectos</div>
-                        <p class="text-gray-400 text-xs mt-0.5">Freelance, emprego remoto e parcerias. Resposta em &lt;24h.</p>
+                        <div class="text-green-400 font-semibold text-sm">Disponível para novos projetos</div>
+                        <p class="text-gray-400 text-xs mt-0.5">Freelance, emprego remoto e parcerias. Resposta em menos de 24h.</p>
                     </div>
                 </div>
             </div>
@@ -997,19 +1185,19 @@
                 <h3 class="text-lg font-bold mb-5 text-green-400">Enviar Mensagem</h3>
                 <form class="space-y-4" action="mailto:andersonpaulo931@gmail.com" method="post" enctype="text/plain">
                     <div>
-                        <label class="block text-sm font-medium mb-1.5 text-gray-300">Nome</label>
-                        <input type="text" name="nome" class="w-full px-4 py-3 bg-slate-700 border border-slate-600 rounded-lg focus:border-green-400 focus:outline-none transition-colors text-sm" placeholder="O teu nome completo">
+                        <label for="campo-nome" class="block text-sm font-medium mb-1.5 text-gray-300">Nome</label>
+                        <input id="campo-nome" type="text" name="nome" autocomplete="name" class="w-full px-4 py-3 bg-slate-700 border border-slate-600 rounded-lg focus:border-green-400 focus:outline-none transition-colors text-sm" placeholder="O teu nome completo">
                     </div>
                     <div>
-                        <label class="block text-sm font-medium mb-1.5 text-gray-300">Email</label>
-                        <input type="email" name="email" class="w-full px-4 py-3 bg-slate-700 border border-slate-600 rounded-lg focus:border-green-400 focus:outline-none transition-colors text-sm" placeholder="teu@email.com">
+                        <label for="campo-email" class="block text-sm font-medium mb-1.5 text-gray-300">Email</label>
+                        <input id="campo-email" type="email" name="email" autocomplete="email" class="w-full px-4 py-3 bg-slate-700 border border-slate-600 rounded-lg focus:border-green-400 focus:outline-none transition-colors text-sm" placeholder="teu@email.com">
                     </div>
                     <div>
-                        <label class="block text-sm font-medium mb-1.5 text-gray-300">Assunto</label>
-                        <select name="assunto" class="w-full px-4 py-3 bg-slate-700 border border-slate-600 rounded-lg focus:border-green-400 focus:outline-none transition-colors text-sm">
-                            <option value="">Selecciona um assunto</option>
+                        <label for="campo-assunto" class="block text-sm font-medium mb-1.5 text-gray-300">Assunto</label>
+                        <select id="campo-assunto" name="assunto" class="w-full px-4 py-3 bg-slate-700 border border-slate-600 rounded-lg focus:border-green-400 focus:outline-none transition-colors text-sm">
+                            <option value="">Seleciona um assunto</option>
                             <option value="emprego">Oportunidade de Emprego/Freelance</option>
-                            <option value="projeto">Novo Projecto</option>
+                            <option value="projeto">Novo Projeto</option>
                             <option value="consultoria">Consultoria Técnica</option>
                             <option value="aulas">Aulas / Mentoria</option>
                             <option value="parceria">Parceria</option>
@@ -1017,14 +1205,14 @@
                         </select>
                     </div>
                     <div>
-                        <label class="block text-sm font-medium mb-1.5 text-gray-300">Mensagem</label>
-                        <textarea name="mensagem" rows="4" class="w-full px-4 py-3 bg-slate-700 border border-slate-600 rounded-lg focus:border-green-400 focus:outline-none transition-colors text-sm" placeholder="Conta-me sobre o teu projecto ou como posso ajudar..."></textarea>
+                        <label for="campo-mensagem" class="block text-sm font-medium mb-1.5 text-gray-300">Mensagem</label>
+                        <textarea id="campo-mensagem" name="mensagem" rows="4" class="w-full px-4 py-3 bg-slate-700 border border-slate-600 rounded-lg focus:border-green-400 focus:outline-none transition-colors text-sm" placeholder="Conta-me sobre o teu projeto ou como posso ajudar..."></textarea>
                     </div>
                     <button type="submit" class="w-full px-6 py-3 bg-gradient-to-r from-green-500 to-cyan-500 rounded-lg font-bold hover:from-green-600 hover:to-cyan-600 transition-all transform hover:-translate-y-0.5 text-sm">
                         Enviar Mensagem <i class="fas fa-paper-plane ml-2"></i>
                     </button>
                 </form>
-                <p class="mt-4 text-center text-xs text-gray-500">Ou contacta directamente pelo WhatsApp para resposta mais rápida!</p>
+                <p class="mt-4 text-center text-xs text-gray-500">Ou contacta diretamente pelo WhatsApp para uma resposta mais rápida!</p>
             </div>
         </div>
     </div>
@@ -1038,15 +1226,13 @@
         <div class="grid md:grid-cols-3 gap-8 mb-8">
             <div>
                 <div class="flex items-center space-x-3 mb-3">
-                    <div class="w-9 h-9 bg-gradient-to-r from-green-400 to-cyan-400 rounded-full flex items-center justify-center">
-                        <span class="font-mono font-bold text-slate-900 text-xs">AC</span>
-                    </div>
+                    <img src="assets/img/android-chrome-192x192.png" alt="" width="36" height="36" loading="lazy" class="w-9 h-9 rounded-full">
                     <div>
                         <span class="font-mono font-bold gradient-text">Emicy963</span>
                         <div class="text-xs text-gray-400">PyNerd Angola · CTO Kombinu</div>
                     </div>
                 </div>
-                <p class="text-gray-400 text-sm">Backend Developer & CTO apaixonado por tecnologia, construindo soluções reais para Angola e o mundo.</p>
+                <p class="text-gray-400 text-sm">Backend Developer & CTO apaixonado por tecnologia, a construir soluções reais para Angola e o mundo.</p>
             </div>
             <div>
                 <h4 class="font-bold mb-4 text-green-400 text-sm">Serviços</h4>
@@ -1063,7 +1249,7 @@
                     <div>andersonpaulo931@gmail.com</div>
                     <div>+244 928 301 450</div>
                     <div>Huambo, Angola</div>
-                    <a href="https://linkedin.com/in/anderson-cafurica-" target="_blank" class="hover:text-green-400 transition-colors block">linkedin.com/in/anderson-cafurica-</a>
+                    <a href="https://linkedin.com/in/anderson-cafurica-" target="_blank" rel="noopener" class="hover:text-green-400 transition-colors block">linkedin.com/in/anderson-cafurica-</a>
                 </div>
             </div>
         </div>
@@ -1075,60 +1261,37 @@
 </footer>
 
 <script>
-    // Mobile menu toggle
+    // Menu mobile
     const hamburger = document.getElementById('hamburger');
     const mobileMenu = document.getElementById('mobile-menu');
-    hamburger.addEventListener('click', () => {
-        mobileMenu.classList.toggle('open');
+    const setMenu = (open) => {
+        mobileMenu.classList.toggle('open', open);
+        hamburger.setAttribute('aria-expanded', String(open));
+        hamburger.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
         const icon = hamburger.querySelector('i');
-        icon.classList.toggle('fa-bars');
-        icon.classList.toggle('fa-times');
-    });
-    // Close mobile menu on link click
-    mobileMenu.querySelectorAll('a').forEach(a => {
-        a.addEventListener('click', () => {
-            mobileMenu.classList.remove('open');
-            const icon = hamburger.querySelector('i');
-            icon.classList.add('fa-bars');
-            icon.classList.remove('fa-times');
-        });
-    });
+        icon.classList.toggle('fa-bars', !open);
+        icon.classList.toggle('fa-times', open);
+    };
+    hamburger.addEventListener('click', () => setMenu(!mobileMenu.classList.contains('open')));
+    mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
 
-    // Smooth scroll
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-        anchor.addEventListener('click', function(e) {
-            const target = document.querySelector(this.getAttribute('href'));
-            if (target) {
-                e.preventDefault();
-                target.scrollIntoView({ behavior: 'smooth' });
-            }
-        });
-    });
-
-    // Scroll animations + skill bars
+    // Animações de scroll + barras de skills
     const observer = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
             if (entry.isIntersecting) {
                 entry.target.classList.add('visible');
-                // Animate skill bars when skills section is visible
-                entry.target.querySelectorAll('.skill-bar').forEach(bar => {
-                    bar.classList.add('animate');
-                });
+                entry.target.querySelectorAll('.skill-bar').forEach(bar => bar.classList.add('animate'));
+                observer.unobserve(entry.target);
             }
         });
     }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
-
     document.querySelectorAll('.animate-on-scroll').forEach(el => observer.observe(el));
 
-    // Navbar glass on scroll
+    // Navbar mais opaca ao fazer scroll
     const nav = document.querySelector('nav');
     window.addEventListener('scroll', () => {
-        if (window.scrollY > 50) {
-            nav.style.background = 'rgba(15,23,42,.95)';
-        } else {
-            nav.style.background = '';
-        }
-    });
+        nav.style.background = window.scrollY > 50 ? 'rgba(15,23,42,.95)' : '';
+    }, { passive: true });
 </script>
 </body>
 </html>
